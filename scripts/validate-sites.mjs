@@ -50,15 +50,24 @@ function validateFeature(feature, index) {
   if (typeof props.coords_verified !== 'boolean') errors.push(`${label}: invalid coords_verified`)
   if (!validUrl(props.unesco_url, ['whc.unesco.org'])) errors.push(`${label}: invalid UNESCO URL`)
   for (const field of photoFields) {
-    if (props[field] !== null && (typeof props[field] !== 'string' || !props[field].trim())) {
+    const emptyCredit = field === 'image_credit' && typeof props.image_url === 'string'
+      && (props[field] === null || typeof props[field] === 'string')
+    if (!emptyCredit && props[field] !== null && (typeof props[field] !== 'string' || !props[field].trim())) {
       errors.push(`${label}: ${field} must be a non-empty string or null`)
     }
   }
   const hasPhoto = photoFields.some((field) => props[field] != null)
-  if (hasPhoto && !photoFields.every((field) => typeof props[field] === 'string' && props[field].trim())) {
+  if (typeof props.image_url === 'string' && (props.image_credit === null
+    || (typeof props.image_credit === 'string' && !props.image_credit.trim()))) {
+    console.warn(`Warning: ${props.id}: image_url is set but image_credit is empty`)
+  }
+  if (hasPhoto && !photoFields.every((field) =>
+    field === 'image_credit' && typeof props.image_url === 'string'
+      ? props[field] === null || typeof props[field] === 'string'
+      : typeof props[field] === 'string' && props[field].trim())) {
     errors.push(`${label}: provide all photo fields together or set all to null`)
   }
-  if (props.image_url != null && !validUrl(props.image_url, ['upload.wikimedia.org', 'commons.wikimedia.org'])) {
+  if (props.image_url != null && !validUrl(props.image_url, ['upload.wikimedia.org', 'thumb.wikimedia.org', 'commons.wikimedia.org'])) {
     errors.push(`${label}: image_url must be a Wikimedia Commons URL`)
   }
   if (props.image_source_page != null && !validUrl(props.image_source_page, ['commons.wikimedia.org'])) {

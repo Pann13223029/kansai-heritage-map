@@ -1,0 +1,187 @@
+{
+  "photosFilled": 27,
+  "licenceRejects": [
+    {
+      "name": "Daisen Kofun",
+      "title": "File:NintokuTomb Aerial photograph 2007.jpg",
+      "license": "Attribution"
+    },
+    {
+      "name": "Konda Gobyōyama Kofun",
+      "title": "File:Kondagobyoyama Kofun air.jpg",
+      "license": "Attribution"
+    }
+  ],
+  "unmatchedPicks": [],
+  "unmatchedFeatures": [],
+  "errors": [
+    {
+      "name": "Daigo-ji",
+      "message": "Incomplete metadata for File:DaigojiPagoda3242.jpg: Artist"
+    }
+  ],
+  "files": [
+    {
+      "name": "Kamigamo Shrine",
+      "title": "File:Kamo-wakeikazuchi-jinja18n4272.jpg",
+      "license": "CC BY 2.5",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Shimogamo Shrine",
+      "title": "File:Shimogamo Shrine; August 2008 (01).jpg",
+      "license": "CC BY-SA 2.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Tō-ji",
+      "title": "File:Kyoto To-ji Pagode 17.jpg",
+      "license": "CC BY-SA 4.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Kiyomizu-dera",
+      "title": "File:Kiyomizu.jpg",
+      "license": "CC BY-SA 3.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Enryaku-ji",
+      "title": "File:Enryakuji Konponchudo04n4272.jpg",
+      "license": "CC BY 2.5",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Ninna-ji",
+      "title": "File:Ninnaji Kyoto02s3s4350.jpg",
+      "license": "CC BY 2.5",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Byōdō-in",
+      "title": "File:Byōdō-in, Phoenix Hall.jpg",
+      "license": "CC0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Ujigami Shrine",
+      "title": "File:Ujigami jinja08s3s4500.jpg",
+      "license": "CC BY 2.5",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Kōzan-ji",
+      "title": "File:Kozan-ji (7069443465).jpg",
+      "license": "CC BY-SA 2.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Saihō-ji",
+      "title": "File:Saihō-ji (Nishikyo Kyoto) hdsr Garden S5 16.jpg",
+      "license": "CC BY 4.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Tenryū-ji",
+      "title": "File:Tenryu-ji, Sogenchi Teien (Garden) -2 (November 2008) - panoramio.jpg",
+      "license": "CC BY 3.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Rokuon-ji (Kinkaku-ji)",
+      "title": "File:Kinkaku-ji 2015.JPG",
+      "license": "CC BY-SA 4.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Jishō-ji (Ginkaku-ji)",
+      "title": "File:Ginkaku-ji after being restored in 2008.jpg",
+      "license": "CC BY-SA 3.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Ryōan-ji",
+      "title": "File:Ryoan-ji, Hojo Teien (Rock Garden) -1 (April 2016) - panoramio.jpg",
+      "license": "CC BY 3.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Nishi Hongan-ji",
+      "title": "File:Nishi Honganji.jpg",
+      "license": "CC BY-SA 4.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Nijō Castle",
+      "title": "File:Nijo Castle 2017.jpg",
+      "license": "CC BY-SA 4.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Tōdai-ji",
+      "title": "File:Daibutsu-den in Todaiji Nara02bs3200.jpg",
+      "license": "CC BY 2.5",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Kōfuku-ji",
+      "title": "File:Kofukuji12st5s3200.jpg",
+      "license": "CC BY-SA 4.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Kasuga Taisha",
+      "title": "File:Lanterns at Kasuga Taisha.JPG",
+      "license": "Public domain",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Kasugayama Primeval Forest",
+      "title": "File:Kasugayama Primeval Forest 01.jpg",
+      "license": "CC BY 2.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Gangō-ji",
+      "title": "File:Gango-ji Gokurakubo.jpg",
+      "license": "CC BY-SA 3.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Yakushi-ji",
+      "title": "File:Yakushiji Nara11s5bs4200.jpg",
+      "license": "CC BY 2.5",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Tōshōdai-ji",
+      "title": "File:Toshodaiji Nara Nara pref04s5s4290.jpg",
+      "license": "CC BY 2.5",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Heijō Palace Site",
+      "title": "File:181103 Heijo Palace Daigokuden Nara Japan01bs.jpg",
+      "license": "CC BY-SA 4.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Hōryū-ji",
+      "title": "File:Horyu-ji11s3200.jpg",
+      "license": "CC BY-SA 4.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Hokki-ji",
+      "title": "File:Hokiji 20200404141904 (50267377467).jpg",
+      "license": "CC BY 2.0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Kamiishizu Misanzai Kofun",
+      "title": "File:Kamiishizu Misanzai Kofun haisho.JPG",
+      "license": "CC0",
+      "thumbnailWidth": 800
+    }
+  ]
+}

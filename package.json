@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "check:data": "node scripts/validate-sites.mjs"
+    "check:data": "node scripts/validate-sites.mjs",
+    "photos:fetch": "node scripts/fetch-photo-credits.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^6.19.0",

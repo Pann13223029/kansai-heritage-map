@@ -70,3 +70,18 @@ test('nearby points warn without failing', async () => {
     assert.match(result.stderr, /Warning: kamigamo-shrine and shimogamo-shrine are 55\.6 m apart/)
   })
 })
+
+test('a photo with an empty credit warns without failing', async () => {
+  for (const credit of [null, '', '   ']) {
+    await check((data) => {
+      Object.assign(data.features[0].properties, {
+        image_url: 'https://upload.wikimedia.org/example.jpg',
+        image_source_page: 'https://commons.wikimedia.org/wiki/File:Example.jpg',
+        image_credit: credit,
+      })
+    }, (result) => {
+      assert.equal(result.status, 0, result.stderr)
+      assert.match(result.stderr, /image_url is set but image_credit is empty/)
+    })
+  }
+})

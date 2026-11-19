@@ -41,7 +41,7 @@ UNESCO's listing narratives support the heritage context. The following referenc
 ## Outstanding human review
 
 - TODO: Confirm the separate Kasugayama Primeval Forest point at latitude 34.683, longitude 135.865 against the inscribed forest boundary. It is an approximate map reference east of the shrine, not a sourced UNESCO component coordinate, and remains `coords_verified: false`.
-- All 30 sites have all three photo fields set to null. No Commons file and author/licence combination was verified in this phase. A thumbnail appearing on a reference page is not sufficient evidence of its reuse credit.
+- Photo metadata is now imported from the Commons API using the user-selected files in `photo-picks.json`. See [the import report](photo-fetch-report.json) for selected files, licences, unmatched names and incomplete metadata. Author credits and thumbnail URLs come from the API, not reference-page thumbnails. Unresolved records retain null photo fields.
 - Use [the generated review table](data-review.md) to spot-check all points. In particular, large temple grounds, the forest and tombs should not be treated as walkable destinations at their reference coordinates.
 
 No Kii Mountain Range sites, Himeji or other Kansai listings are included.
