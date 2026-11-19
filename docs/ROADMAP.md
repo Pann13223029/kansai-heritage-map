@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Phase 0: Scaffold
-- [ ] Phase 1: Site data (GeoJSON)
+- [x] Phase 1: Site data (GeoJSON)
 - [ ] Phase 2: Markers coloured by city
 - [ ] Phase 3: Site detail panel
 - [ ] Phase 4: Filter + search

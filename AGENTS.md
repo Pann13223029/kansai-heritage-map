@@ -11,6 +11,7 @@ A student project: an interactive map of UNESCO World Heritage component sites i
 - Plain CSS with CSS modules; no UI framework.
 - Deployment target: GitHub Pages (Phase 7).
 - Never add a dependency without asking first.
+- Out of scope: Kii Mountain Range sites, Himeji and other Kansai listings.
 - Follow docs/ROADMAP.md. Implement only the requested phase.
 
 ## Site data
@@ -27,6 +28,11 @@ Site data will live in `src/data/sites.geojson` as GeoJSON Point features. Each 
 - `description_ja`
 - `unesco_url`
 - `coords_verified`: boolean
+- `image_url`: Wikimedia Commons file URL or null
+- `image_credit`: author + licence, or null
+- `image_source_page`: Commons page URL or null
+
+If unsure about a photo URL or credit, use null; never guess a URL.
 
 Never invent facts silently. If unsure of a coordinate or fact, set `coords_verified: false` or leave a TODO comment. JSON cannot contain comments, so use a TODO in accompanying documentation for uncertain facts in GeoJSON.
 
@@ -35,3 +41,7 @@ Never invent facts silently. If unsure of a coordinate or fact, set `coords_veri
 - Keep components small (under approximately 150 lines), typed, and free of `any`.
 - Every task ends with `npm run build` passing and a git commit named `phase N: ...`.
 - Final replies must be at most 150 words, contain no full file contents, and use these headings in this order: **Done** / **Files changed** / **Commands run** / **Decisions I made** / **Questions for you**.
+
+## Prompt log
+
+Every phase, save the user’s exact prompt plus the final report to `docs/prompts/phase-NN.md` (zero-padded phase number), with two sections: `Prompt` and `Codex report`.
