@@ -98,5 +98,5 @@ export default function MapView({ selectedSiteId, visibleIds, tourStops, onSelec
     }
   }, [onSelectSite])
 
-  return <div ref={containerRef} className={styles.map} role="region" aria-label="Kansai Heritage Map" />
+  return <div ref={containerRef} className={styles.map} role="region" aria-label="Kansai Heritage Map. Use the matching sites list to select a site with a keyboard." />
 }

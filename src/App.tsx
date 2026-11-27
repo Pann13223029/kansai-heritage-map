@@ -25,7 +25,10 @@ export default function App() {
   const startTour = () => stepTour(0)
   const stopTour = () => { setTourIndex(null); setSelectedSiteId(null) }
 
-  const closeSite = useCallback(() => setSelectedSiteId(null), [])
+  const closeSite = useCallback(() => {
+    setSelectedSiteId(null)
+    document.getElementById('site-search')?.focus()
+  }, [])
   const selectedSite = sites.features.find((feature) => feature.properties.id === selectedSiteId)?.properties
 
   return (
@@ -36,7 +39,7 @@ export default function App() {
         onQueryChange={changeQuery} onSelectSite={setSelectedSiteId} />
       <TourControls active={tourIndex !== null} stops={matches} index={tourIndex ?? 0}
         onStart={startTour} onStop={stopTour} onStep={stepTour} />
-      <Legend />
+      {!selectedSite && <Legend />}
       {selectedSite && <SiteDetail site={selectedSite} onClose={closeSite} />}
     </>
   )

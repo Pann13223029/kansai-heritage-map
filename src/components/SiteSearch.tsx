@@ -23,8 +23,8 @@ export default function SiteSearch({ city, query, matches, onCityChange, onQuery
         {Object.keys(cityColors).map((name) => <option key={name} value={name}>{name.charAt(0).toUpperCase() + name.slice(1)}</option>)}
       </select>
       <p className={styles.count} role="status">{matches.length} {matches.length === 1 ? 'site' : 'sites'} shown</p>
-      {query.trim() && (
-        <ul className={styles.results} aria-label="Search results">
+      {matches.length > 0 && (
+        <ul className={styles.results} aria-label="Matching sites">
           {matches.map(({ properties: site }) => (
             <li key={site.id}>
               <button type="button" onClick={() => onSelectSite(site.id)}>

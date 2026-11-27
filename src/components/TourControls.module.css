@@ -5,4 +5,4 @@
 .tour button:focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; }
 .name { margin: 8px 0 0; font-weight: 700; }
 .note { margin: 4px 0 0; color: #555; font-size: 11px; }
-@media (max-width: 640px) { .tour { top: auto; left: 8px; bottom: 170px; max-width: calc(100vw - 40px); } }
+@media (max-width: 640px) { .tour { top: calc(25vh + 16px); left: 8px; bottom: auto; max-width: calc(100vw - 40px); } }
