@@ -7,4 +7,4 @@
 - [x] Phase 4: Filter + search
 - [ ] Phase 5: EN/JP toggle (deferred; English only for now)
 - [x] Phase 6: Tour/route mode
-- [ ] Phase 7: Polish, accessibility, GitHub Pages deploy (local preparation done; GitHub authentication and publication pending)
+- [x] Phase 7: Polish, accessibility, GitHub Pages deploy

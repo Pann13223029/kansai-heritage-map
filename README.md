@@ -54,4 +54,4 @@ Visual review confirmed the overall fit, four city colours, legend and enlarged 
 
 The repository includes `.github/workflows/pages.yml`. On a push to `main`, it installs dependencies, validates the dataset, builds the app, and deploys `dist` to GitHub Pages. The Vite base path is derived from `GITHUB_REPOSITORY` during Actions builds, so the site works under the repository path. In GitHub repository Settings → Pages, set the source to **GitHub Actions**.
 
-As of Phase 7 preparation, this folder has no GitHub remote and has not been published. The saved GitHub CLI credential is invalid; authenticate with `gh auth login -h github.com` before creating a repository and pushing `main`. The EN/JP toggle remains deferred by request. Keyboard users can select a site from the always-visible matching sites list.
+The project is published at [Kansai Heritage Map](https://pann13223029.github.io/kansai-heritage-map/) from the [GitHub repository](https://github.com/Pann13223029/kansai-heritage-map). A push to `main` runs the Pages workflow. The EN/JP toggle remains deferred by request. Keyboard users can select a site from the always-visible matching sites list.
