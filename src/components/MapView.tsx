@@ -3,20 +3,22 @@ import { LngLatBounds, Map, NavigationControl, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { sites } from '../data/sites'
-import { circleLayer, siteLabels, siteRadius, SITES_CIRCLES, SITES_SOURCE } from '../lib/mapLayers'
+import { circleLayer, siteLabels, siteRadius, SITES_CIRCLES, SITES_SOURCE, siteLabelsFilter } from '../lib/mapLayers'
 import styles from './MapView.module.css'
 
 setWorkerUrl(workerUrl)
 
 interface MapViewProps {
   selectedSiteId: string | null
+  visibleIds: string[]
   onSelectSite: (id: string) => void
 }
 
-export default function MapView({ selectedSiteId, onSelectSite }: MapViewProps) {
+export default function MapView({ selectedSiteId, visibleIds, onSelectSite }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<Map | null>(null)
   const selectedRef = useRef(selectedSiteId)
+  const visibleRef = useRef(visibleIds)
 
   useEffect(() => {
     selectedRef.current = selectedSiteId
@@ -25,6 +27,13 @@ export default function MapView({ selectedSiteId, onSelectSite }: MapViewProps) 
       map.setPaintProperty(SITES_CIRCLES, 'circle-radius', siteRadius(selectedSiteId))
     }
   }, [selectedSiteId])
+
+  useEffect(() => {
+    visibleRef.current = visibleIds
+    const map = mapRef.current
+    if (map?.getLayer(SITES_CIRCLES)) map.setFilter(SITES_CIRCLES, siteLabelsFilter(visibleIds))
+    if (map?.getLayer(siteLabels.id)) map.setFilter(siteLabels.id, siteLabelsFilter(visibleIds))
+  }, [visibleIds])
 
   useEffect(() => {
     if (!containerRef.current) return
@@ -40,8 +49,8 @@ export default function MapView({ selectedSiteId, onSelectSite }: MapViewProps) 
 
     map.on('load', () => {
       map.addSource(SITES_SOURCE, { type: 'geojson', data: sites })
-      map.addLayer(circleLayer(selectedRef.current))
-      map.addLayer(siteLabels)
+      map.addLayer({ ...circleLayer(selectedRef.current), filter: siteLabelsFilter(visibleRef.current) })
+      map.addLayer({ ...siteLabels, filter: siteLabelsFilter(visibleRef.current) })
 
       const bounds = new LngLatBounds()
       for (const site of sites.features) {

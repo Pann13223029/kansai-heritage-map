@@ -1,8 +1,12 @@
-import type { CircleLayerSpecification, ExpressionSpecification, SymbolLayerSpecification } from 'maplibre-gl'
+import type { CircleLayerSpecification, ExpressionSpecification, FilterSpecification, SymbolLayerSpecification } from 'maplibre-gl'
 import { cityColors } from './cityColors'
 
 export const SITES_SOURCE = 'heritage-sites'
 export const SITES_CIRCLES = 'heritage-site-circles'
+
+export function siteLabelsFilter(ids: string[]): FilterSpecification {
+  return ['in', ['get', 'id'], ['literal', ids]]
+}
 
 export function siteRadius(selectedSiteId: string | null): ExpressionSpecification {
   return ['case', ['==', ['get', 'id'], selectedSiteId ?? ''], 11, 7]
