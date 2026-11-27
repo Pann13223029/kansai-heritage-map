@@ -1,0 +1,93 @@
+# Architecture and flows
+
+This guide follows the application from its checked-in data to the screen. It describes the current English-only implementation; [the roadmap](ROADMAP.md) records the deferred EN/JP toggle.
+
+## Runtime pieces
+
+```mermaid
+flowchart LR
+  G[sites.geojson] --> D[sites.ts: typed collection]
+  D --> A[App.tsx: React state]
+  D --> M[MapView.tsx: MapLibre]
+  C[cityColors.ts] --> L[mapLayers.ts]
+  C --> LG[Legend]
+  L --> M
+  A -->|selected ID, visible IDs, tour stops| M
+  A --> S[SiteSearch]
+  A --> T[TourControls]
+  A --> P[SiteDetail]
+  M -->|marker click: site ID| A
+  S -->|filter or result selection| A
+  T -->|tour step| A
+```
+
+`App` owns the state. `MapView` creates one MapLibre map, one site GeoJSON source, one circle layer and one label layer. The tour adds a separate dashed line source and layer. React renders the controls and detail panel; the site markers themselves are MapLibre circles, not HTML elements.
+
+## Opening the map
+
+```mermaid
+sequenceDiagram
+  participant App
+  participant MapView
+  participant MapLibre
+  participant OpenFreeMap
+  App->>MapView: Render with all 30 visible IDs
+  MapView->>MapLibre: Create map and request Liberty style
+  MapLibre->>OpenFreeMap: Fetch style, tiles and glyphs
+  MapLibre-->>MapView: load event
+  MapView->>MapLibre: Add sites source, circles and labels
+  MapView->>MapLibre: Fit bounds to all 30 points
+```
+
+Labels use `name_en` and appear at zoom 11 or above. The map uses the existing Noto Sans Regular font from the OpenFreeMap style.
+
+## Finding and selecting a site
+
+```mermaid
+flowchart TD
+  I[City filter or search text changes] --> F[matchingSites filters the 30 features]
+  F --> V[App passes visible IDs to MapView]
+  V --> C[MapLibre filters circles and labels]
+  F --> R[SiteSearch lists matching sites]
+  R -->|keyboard or pointer selection| X[App stores selectedSiteId]
+  C -->|marker click| X
+  X --> B[Selected circle grows from 7 to 11 px]
+  X --> P[SiteDetail shows photo, credit, names and UNESCO facts]
+  X --> E[Map eases to selected point]
+  P -->|Close or Escape| Z[Clear selection; return focus to search]
+```
+
+Search checks English and Japanese names, ignoring case and Latin diacritics. City and text filters combine. Changing either filter clears the selection and ends an active tour. The always-visible matching-site list gives keyboard users a way to choose every site without manipulating the map canvas.
+
+## Tour mode
+
+```mermaid
+flowchart LR
+  F[Current matching sites] --> S[Start tour]
+  S --> N[Select stop 1]
+  N --> P[Previous / Next]
+  P --> N
+  N --> M[Move map and open detail panel]
+  F --> L[Dashed stop-order line]
+  P --> E[End tour]
+  E --> C[Clear selection and line]
+```
+
+The tour follows the order of the checked-in GeoJSON after filtering. Its dashed line connects points directly to show sequence; it is **not** a walking, driving or transit route. With fewer than two stops, the line source contains no line feature.
+
+## Data maintenance and deployment
+
+```mermaid
+flowchart TD
+  P[photo-picks.json] -->|photos:fetch, Node only| W[Wikimedia Commons API]
+  W --> G[sites.geojson with URL and credit]
+  G -->|check:data| V[Validator]
+  V --> R[data-review.md]
+  G --> B[Vite production build]
+  B --> D[dist/]
+  D -->|GitHub Actions on main| H[GitHub Pages]
+```
+
+`photos:fetch` is an offline maintenance command. It is not imported into the web app. The validator checks feature count, required fields, unique IDs and bounds, and warns about nearby points or an empty photo credit. GitHub Actions runs validation before building and publishing.
+
+For source attribution, coordinate uncertainty and tomb-name mappings, see [data sources and review notes](data-sources.md). For exact student prompts and Codex reports, see [the prompt log](prompts/README.md).

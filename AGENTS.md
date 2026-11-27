@@ -12,7 +12,7 @@ A student project: an interactive map of UNESCO World Heritage component sites i
 - Deployment target: GitHub Pages (Phase 7).
 - Never add a dependency without asking first.
 - Out of scope: Kii Mountain Range sites, Himeji and other Kansai listings.
-- Follow docs/ROADMAP.md. Implement only the requested phase.
+- Follow docs/ROADMAP.md. Implement only the requested phase. Keep README.md and docs/ARCHITECTURE.md aligned with behavior changes.
 
 ## Site data
 
