@@ -10,15 +10,20 @@ flowchart LR
   D --> A[App.tsx: React state]
   D --> M[MapView.tsx: MapLibre]
   C[cityColors.ts] --> L[mapLayers.ts]
+  G --> N[nearbySites.ts: Haversine and sorting]
   C --> LG[Legend]
   L --> M
-  A -->|selected ID, visible IDs, tour stops| M
+  N --> A
+  A -->|selected ID, visible IDs, nearby IDs, tour stops| M
   A --> S[SiteSearch]
   A --> T[TourControls]
   A --> P[SiteDetail]
+  A --> X[NearbyExplorer]
   M -->|marker click: site ID| A
   S -->|filter or result selection| A
   T -->|tour step| A
+  P -->|Explore nearby| A
+  X -->|radius or result selection| A
 ```
 
 `App` owns the state. `MapView` creates one MapLibre map, one site GeoJSON source, one circle layer and one label layer. The tour adds a separate dashed line source and layer. React renders the controls and detail panel; the site markers themselves are MapLibre circles, not HTML elements.
@@ -59,6 +64,24 @@ flowchart TD
 
 Search checks English and Japanese names, ignoring case and Latin diacritics. City and text filters combine. Changing either filter clears the selection and ends an active tour. The always-visible matching-site list gives keyboard users a way to choose every site without manipulating the map canvas.
 
+## Exploring nearby sites
+
+```mermaid
+flowchart TD
+  P[SiteDetail: Explore nearby] --> A[App saves selected site as origin]
+  A --> C[Clear city and text filters; end tour]
+  C --> R[Choose 2, 5, or 10 km; default 5]
+  R --> H[Haversine distance from GeoJSON points]
+  H --> F[Exclude origin; include points within radius]
+  F --> S[Sort by distance, then English name]
+  S --> L[Ranked list with straight-line estimates]
+  S --> M[Map outlines nearby circles in dark colour]
+  L -->|Choose result| D[Exit nearby mode; open its detail panel]
+  L --> W[Warn when either point is unverified]
+```
+
+The calculation uses the 30 checked-in points and does not request a routing service. It crosses city and UNESCO listing boundaries. MapLibre keeps each city's circle fill; a dark outline marks nearby sites and the larger circle marks the origin. For Kasugayama Primeval Forest, the point is unverified, so any distance involving it is flagged. Radius controls and result buttons work by keyboard.
+
 ## Tour mode
 
 ```mermaid
@@ -82,6 +105,7 @@ flowchart TD
   P[photo-picks.json] -->|photos:fetch, Node only| W[Wikimedia Commons API]
   W --> G[sites.geojson with URL and credit]
   G -->|check:data| V[Validator]
+  G -->|test:nearby| T[Distance and warning tests]
   V --> R[data-review.md]
   G --> B[Vite production build]
   B --> D[dist/]

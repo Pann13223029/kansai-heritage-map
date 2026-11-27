@@ -12,7 +12,15 @@ export function siteRadius(selectedSiteId: string | null): ExpressionSpecificati
   return ['case', ['==', ['get', 'id'], selectedSiteId ?? ''], 11, 7]
 }
 
-export function circleLayer(selectedSiteId: string | null): CircleLayerSpecification {
+export function siteStrokeWidth(nearbyIds: string[]): ExpressionSpecification {
+  return ['case', ['in', ['get', 'id'], ['literal', nearbyIds]], 4, 2]
+}
+
+export function siteStrokeColor(nearbyIds: string[]): ExpressionSpecification {
+  return ['case', ['in', ['get', 'id'], ['literal', nearbyIds]], '#1f2937', '#ffffff']
+}
+
+export function circleLayer(selectedSiteId: string | null, nearbyIds: string[]): CircleLayerSpecification {
   return {
     id: SITES_CIRCLES,
     type: 'circle',
@@ -22,8 +30,8 @@ export function circleLayer(selectedSiteId: string | null): CircleLayerSpecifica
       'circle-color': ['match', ['get', 'city'],
         'kyoto', cityColors.kyoto, 'nara', cityColors.nara,
         'osaka', cityColors.osaka, 'shiga', cityColors.shiga, '#666666'],
-      'circle-stroke-color': '#ffffff',
-      'circle-stroke-width': 2,
+      'circle-stroke-color': siteStrokeColor(nearbyIds),
+      'circle-stroke-width': siteStrokeWidth(nearbyIds),
     },
   }
 }

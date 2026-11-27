@@ -3,6 +3,7 @@
   top: 16px;
   left: 16px;
   z-index: 2;
+  box-sizing: border-box;
   width: min(270px, calc(100vw - 96px));
   max-height: min(65vh, 480px);
   overflow: auto;
@@ -31,4 +32,4 @@
 .results li + li { border-top: 1px solid #ddd; }
 .results button { width: 100%; padding: 7px 0; border: 0; background: transparent; text-align: left; cursor: pointer; font: inherit; }
 .results span { display: block; color: #555; font-size: 11px; }
-@media (max-width: 640px) { .search { top: 8px; left: 8px; width: min(230px, calc(100vw - 78px)); max-height: 25vh; width: calc(100vw - 16px); } }
+@media (max-width: 640px) { .search { top: 8px; left: 8px; width: calc(100vw - 16px); max-height: 25vh; } }

@@ -4,7 +4,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { sites } from '../data/sites'
 import type { SiteFeature } from '../types/site'
-import { circleLayer, siteLabels, siteRadius, SITES_CIRCLES, SITES_SOURCE, siteLabelsFilter } from '../lib/mapLayers'
+import { circleLayer, siteLabels, siteRadius, siteStrokeColor, siteStrokeWidth, SITES_CIRCLES, SITES_SOURCE, siteLabelsFilter } from '../lib/mapLayers'
 import styles from './MapView.module.css'
 
 setWorkerUrl(workerUrl)
@@ -20,15 +20,17 @@ function tourLine(stops: SiteFeature[]): GeoJSON.FeatureCollection<GeoJSON.LineS
 interface MapViewProps {
   selectedSiteId: string | null
   visibleIds: string[]
+  nearbyIds: string[]
   tourStops: SiteFeature[]
   onSelectSite: (id: string) => void
 }
 
-export default function MapView({ selectedSiteId, visibleIds, tourStops, onSelectSite }: MapViewProps) {
+export default function MapView({ selectedSiteId, visibleIds, nearbyIds, tourStops, onSelectSite }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<Map | null>(null)
   const selectedRef = useRef(selectedSiteId)
   const visibleRef = useRef(visibleIds)
+  const nearbyRef = useRef(nearbyIds)
   const tourRef = useRef(tourStops)
 
   useEffect(() => {
@@ -57,6 +59,15 @@ export default function MapView({ selectedSiteId, visibleIds, tourStops, onSelec
   }, [visibleIds])
 
   useEffect(() => {
+    nearbyRef.current = nearbyIds
+    const map = mapRef.current
+    if (map?.getLayer(SITES_CIRCLES)) {
+      map.setPaintProperty(SITES_CIRCLES, 'circle-stroke-width', siteStrokeWidth(nearbyIds))
+      map.setPaintProperty(SITES_CIRCLES, 'circle-stroke-color', siteStrokeColor(nearbyIds))
+    }
+  }, [nearbyIds])
+
+  useEffect(() => {
     if (!containerRef.current) return
 
     const map = new Map({
@@ -70,7 +81,7 @@ export default function MapView({ selectedSiteId, visibleIds, tourStops, onSelec
 
     map.on('load', () => {
       map.addSource(SITES_SOURCE, { type: 'geojson', data: sites })
-      map.addLayer({ ...circleLayer(selectedRef.current), filter: siteLabelsFilter(visibleRef.current) })
+      map.addLayer({ ...circleLayer(selectedRef.current, nearbyRef.current), filter: siteLabelsFilter(visibleRef.current) })
       map.addLayer({ ...siteLabels, filter: siteLabelsFilter(visibleRef.current) })
       map.addSource('tour-line', { type: 'geojson', data: tourLine(tourRef.current) })
       map.addLayer({ id: 'tour-line', type: 'line', source: 'tour-line', paint: {

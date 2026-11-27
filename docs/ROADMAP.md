@@ -8,3 +8,5 @@
 - [ ] Phase 5: EN/JP toggle (deferred; English only for now)
 - [x] Phase 6: Tour/route mode
 - [x] Phase 7: Polish, accessibility, GitHub Pages deploy
+
+Phase 7 follow-up: nearby heritage explorer with straight-line distances (English only).

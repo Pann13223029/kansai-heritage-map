@@ -5,6 +5,8 @@ import SiteDetail from './components/SiteDetail'
 import { sites } from './data/sites'
 import SiteSearch from './components/SiteSearch'
 import TourControls from './components/TourControls'
+import NearbyExplorer from './components/NearbyExplorer'
+import { nearbySites } from './lib/nearbySites'
 import { matchingSites } from './lib/siteSearch'
 import type { City } from './types/site'
 
@@ -13,34 +15,51 @@ export default function App() {
   const [city, setCity] = useState<City | 'all'>('all')
   const [query, setQuery] = useState('')
   const [tourIndex, setTourIndex] = useState<number | null>(null)
+  const [nearbyOriginId, setNearbyOriginId] = useState<string | null>(null)
+  const [nearbyRadiusKm, setNearbyRadiusKm] = useState(5)
   const matches = useMemo(() => matchingSites(sites.features, city, query), [city, query])
   const visibleIds = useMemo(() => matches.map((feature) => feature.properties.id), [matches])
+  const nearbyOrigin = sites.features.find((feature) => feature.properties.id === nearbyOriginId)
+  const nearbyResults = useMemo(() => nearbyOrigin
+    ? nearbySites(nearbyOrigin, sites.features, nearbyRadiusKm) : [], [nearbyOrigin, nearbyRadiusKm])
+  const nearbyIds = useMemo(() => nearbyResults.map((result) => result.site.properties.id), [nearbyResults])
 
-  const changeCity = (nextCity: City | 'all') => { setCity(nextCity); setSelectedSiteId(null); setTourIndex(null) }
-  const changeQuery = (nextQuery: string) => { setQuery(nextQuery); setSelectedSiteId(null); setTourIndex(null) }
+  const changeCity = (nextCity: City | 'all') => { setCity(nextCity); setSelectedSiteId(null); setTourIndex(null); setNearbyOriginId(null) }
+  const changeQuery = (nextQuery: string) => { setQuery(nextQuery); setSelectedSiteId(null); setTourIndex(null); setNearbyOriginId(null) }
+
+  const selectSite = useCallback((id: string) => { setSelectedSiteId(id); setNearbyOriginId(null) }, [])
+  const exploreNearby = () => {
+    setCity('all'); setQuery(''); setTourIndex(null)
+    setNearbyRadiusKm(5); setNearbyOriginId(selectedSiteId)
+  }
 
   const stepTour = (index: number) => {
-    if (matches[index]) { setTourIndex(index); setSelectedSiteId(matches[index].properties.id) }
+    if (matches[index]) { setNearbyOriginId(null); setTourIndex(index); setSelectedSiteId(matches[index].properties.id) }
   }
   const startTour = () => stepTour(0)
   const stopTour = () => { setTourIndex(null); setSelectedSiteId(null) }
 
   const closeSite = useCallback(() => {
     setSelectedSiteId(null)
+    setNearbyOriginId(null)
     document.getElementById('site-search')?.focus()
   }, [])
+  const closeNearby = useCallback(() => setNearbyOriginId(null), [])
   const selectedSite = sites.features.find((feature) => feature.properties.id === selectedSiteId)?.properties
 
   return (
     <>
-      <MapView selectedSiteId={selectedSiteId} visibleIds={visibleIds} tourStops={tourIndex === null ? [] : matches}
-        onSelectSite={setSelectedSiteId} />
+      <MapView selectedSiteId={selectedSiteId} visibleIds={visibleIds} nearbyIds={nearbyIds}
+        tourStops={tourIndex === null ? [] : matches} onSelectSite={selectSite} />
       <SiteSearch city={city} query={query} matches={matches} onCityChange={changeCity}
-        onQueryChange={changeQuery} onSelectSite={setSelectedSiteId} />
+        onQueryChange={changeQuery} onSelectSite={selectSite} />
       <TourControls active={tourIndex !== null} stops={matches} index={tourIndex ?? 0}
         onStart={startTour} onStop={stopTour} onStep={stepTour} />
       {!selectedSite && <Legend />}
-      {selectedSite && <SiteDetail site={selectedSite} onClose={closeSite} />}
+      {nearbyOrigin ? <NearbyExplorer origin={nearbyOrigin.properties} radiusKm={nearbyRadiusKm}
+        results={nearbyResults} onRadiusChange={setNearbyRadiusKm} onSelectSite={selectSite}
+        onBack={closeNearby} />
+        : selectedSite && <SiteDetail site={selectedSite} onClose={closeSite} onExploreNearby={exploreNearby} />}
     </>
   )
 }

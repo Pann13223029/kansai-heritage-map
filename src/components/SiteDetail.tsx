@@ -6,9 +6,10 @@ import styles from './SiteDetail.module.css'
 interface SiteDetailProps {
   site: Site
   onClose: () => void
+  onExploreNearby: () => void
 }
 
-export default function SiteDetail({ site, onClose }: SiteDetailProps) {
+export default function SiteDetail({ site, onClose, onExploreNearby }: SiteDetailProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -41,6 +42,7 @@ export default function SiteDetail({ site, onClose }: SiteDetailProps) {
         <h1 id="site-detail-title">{site.name_en}</h1>
         <p className={styles.japanese} lang="ja">{site.name_ja}</p>
         <p>{site.description_en}</p>
+        <button className={styles.explore} type="button" onClick={onExploreNearby}>Explore nearby</button>
         <dl>
           <div><dt>UNESCO listing</dt><dd>{site.listing}</dd></div>
           <div><dt>Inscribed</dt><dd>{site.inscribed_year}</dd></div>

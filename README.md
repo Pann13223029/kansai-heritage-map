@@ -4,11 +4,13 @@ An interactive map of 30 UNESCO World Heritage component sites in Kyoto, Nara, O
 
 **[Open the live map](https://pann13223029.github.io/kansai-heritage-map/)** · [Project roadmap](docs/ROADMAP.md) · [Architecture and interaction flows](docs/ARCHITECTURE.md) · [Data sources and review notes](docs/data-sources.md)
 
-The map shows city-coloured sites, a searchable site list, a detail panel and an English-only tour. The line in tour mode shows stop order; it is not a travel route. An EN/JP toggle was planned but deferred.
+The map shows city-coloured sites, a searchable site list, a detail panel, a nearby explorer and an English-only tour. The line in tour mode shows stop order; it is not a travel route. An EN/JP toggle was planned but deferred.
+
+Select a site and choose **Explore nearby** to see other sites within 2, 5 or 10 km. Results include all cities and UNESCO listings, sorted by distance. Distances are **straight-line estimates** between checked-in points, not routes or travel times. The forest's point is unverified, so results involving it carry a warning. Grouping nearby visits may reduce travel, but the map does not calculate environmental impact.
 
 ## Run locally
 
-Use Node.js 18 or newer. The map and photos need an internet connection; OpenFreeMap requires no API key.
+Use Node.js 22 or newer. The map and photos need an internet connection; OpenFreeMap requires no API key.
 
 ```sh
 npm ci
@@ -21,7 +23,8 @@ Open the local URL printed by Vite. Before committing changes, run:
 npm run check:data
 npm run build
 npm run lint
-node --test scripts/*.test.mjs
+npm run test:nearby
+node --test scripts/validate-sites.test.mjs scripts/fetch-photo-credits.test.mjs
 ```
 
 `check:data` validates the 30 GeoJSON features and regenerates [the review table](docs/data-review.md). The build compiles TypeScript and creates `dist/`. `npm run preview` serves that production build locally.
@@ -36,10 +39,12 @@ The app uses Vite, React, TypeScript, MapLibre GL JS directly, and plain CSS mod
 | [`src/components/MapView.tsx`](src/components/MapView.tsx) | Creates the MapLibre map and updates its layers. |
 | [`src/lib/mapLayers.ts`](src/lib/mapLayers.ts) | Defines circle and label layers and their filters. |
 | [`src/lib/cityColors.ts`](src/lib/cityColors.ts) | Defines the four colours shared by markers and legend. |
+| [`src/lib/nearbySites.ts`](src/lib/nearbySites.ts) | Calculates straight-line distances and sorts nearby results. |
+| [`src/components/NearbyExplorer.tsx`](src/components/NearbyExplorer.tsx) | Shows radii, ranked results and coordinate warnings. |
 | [`src/data/sites.geojson`](src/data/sites.geojson) | Checked-in site facts and photo credits. |
 | [`src/types/site.ts`](src/types/site.ts) | Typed site schema used by the UI. |
 
-[Architecture and interaction flows](docs/ARCHITECTURE.md) contains Mermaid diagrams of map startup, selection, filtering, the tour, and publication.
+[Architecture and interaction flows](docs/ARCHITECTURE.md) contains Mermaid diagrams of map startup, selection, nearby exploration, the tour, and publication.
 
 ## Edit site data
 
@@ -49,6 +54,6 @@ To update photos, edit the file or category picks in [`docs/photo-picks.json`](d
 
 ## Publish
 
-Pushes to `main` run [the GitHub Pages workflow](.github/workflows/pages.yml): install dependencies, validate data, build `dist/`, and deploy. Vite derives the repository path from `GITHUB_REPOSITORY` during the Actions build. The repository's Pages source is GitHub Actions.
+Pushes to `main` run [the GitHub Pages workflow](.github/workflows/pages.yml): install dependencies, validate data, test nearby distances, build `dist/`, and deploy. Vite derives the repository path from `GITHUB_REPOSITORY` during the Actions build. The repository's Pages source is GitHub Actions.
 
 The exact phase prompts and reports are in [`docs/prompts`](docs/prompts/README.md).
