@@ -2,15 +2,11 @@ import { useEffect, useRef } from 'react'
 import { LngLatBounds, Map, NavigationControl, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import sitesJson from '../data/sites.geojson?raw'
+import { sites } from '../data/sites'
 import { circleLayer, siteLabels, siteRadius, SITES_CIRCLES, SITES_SOURCE } from '../lib/mapLayers'
-import type { SiteCollection } from '../types/site'
 import styles from './MapView.module.css'
 
 setWorkerUrl(workerUrl)
-
-// The checked-in data is validated by npm run check:data before each phase commit.
-const sites = JSON.parse(sitesJson) as SiteCollection
 
 interface MapViewProps {
   selectedSiteId: string | null
