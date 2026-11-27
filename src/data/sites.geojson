@@ -139,9 +139,9 @@
         "description_ja": "山麓から醍醐山にかけて境内が広がる寺院です。",
         "unesco_url": "https://whc.unesco.org/en/list/688/",
         "coords_verified": true,
-        "image_url": null,
-        "image_credit": null,
-        "image_source_page": null
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/DaigojiPagoda3242.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "image_credit": "Public domain · Public domain",
+        "image_source_page": "https://commons.wikimedia.org/wiki/File:DaigojiPagoda3242.jpg"
       },
       "geometry": {
         "type": "Point",
@@ -689,9 +689,9 @@
         "description_ja": "堺の百舌鳥古墳群を構成する大型の前方後円墳です。",
         "unesco_url": "https://whc.unesco.org/en/list/1593/",
         "coords_verified": true,
-        "image_url": null,
-        "image_credit": null,
-        "image_source_page": null
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/NintokuTomb_Aerial_photograph_2007.jpg/960px-NintokuTomb_Aerial_photograph_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "image_credit": "Geospatial Information Authority of Japan · Attribution",
+        "image_source_page": "https://commons.wikimedia.org/wiki/File:NintokuTomb_Aerial_photograph_2007.jpg"
       },
       "geometry": {
         "type": "Point",
@@ -739,9 +739,9 @@
         "description_ja": "古市古墳群を代表する大型古墳で、応神天皇陵古墳とも呼ばれます。",
         "unesco_url": "https://whc.unesco.org/en/list/1593/",
         "coords_verified": true,
-        "image_url": null,
-        "image_credit": null,
-        "image_source_page": null
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Kondagobyoyama_Kofun_air.jpg/960px-Kondagobyoyama_Kofun_air.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "image_credit": "名古屋太郎 · Attribution",
+        "image_source_page": "https://commons.wikimedia.org/wiki/File:Kondagobyoyama_Kofun_air.jpg"
       },
       "geometry": {
         "type": "Point",

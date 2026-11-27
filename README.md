@@ -22,7 +22,7 @@ See [the roadmap](docs/ROADMAP.md) for upcoming phases and [AGENTS.md](AGENTS.md
 
 ## Site data (Phase 1)
 
-`src/data/sites.geojson` contains the 30 requested Point features. Data is not yet rendered on the map.
+`src/data/sites.geojson` contains the 30 requested Point features. Phase 2 renders these sites as one MapLibre circle layer.
 
 ```sh
 npm run check:data
@@ -37,6 +37,15 @@ Exact phase prompts and final reports are kept in [docs/prompts](docs/prompts/RE
 
 Run `npm run photos:fetch` with Node 18+ to resolve the picks in `docs/photo-picks.json` against the Wikimedia Commons API. This is an offline data-maintenance command; application code never imports it or calls the Commons API.
 
-The command requests 800px thumbnails and strips HTML from artist metadata. It accepts only CC BY, CC BY-SA, CC0, or Public domain, and leaves rejected or incomplete records null. Category picks select the first JPEG in ascending Commons category sort-key order, following pagination. It writes `docs/photo-fetch-report.json` with resolved files, licence rejects, unmatched names, and errors. Network requests are paced and rate-limit responses are retried; the import may take several minutes. Missing metadata or unmatched names produce a nonzero exit status after saving the report and usable results.
+The command requests 800px thumbnails and strips HTML from artist metadata. It accepts CC BY, CC BY-SA, CC0, Public domain, or Attribution (added in Phase 2), and leaves rejected or incomplete records null. Category picks select the first JPEG in ascending Commons category sort-key order, following pagination. It writes `docs/photo-fetch-report.json` with resolved files, licence rejects, unmatched names, and errors. Network requests are paced and rate-limit responses are retried; the import may take several minutes. Missing metadata or unmatched names produce a nonzero exit status after saving the report and usable results.
 
 Run `npm run check:data` after importing to refresh the review table. An empty credit for an existing photo warns; an absent required property still fails validation.
+
+
+## Markers (Phase 2)
+
+City colours live in `src/lib/cityColors.ts` and are shared by the circle layer and legend. The map fits all sites on load. Circles have a 7px radius and 2px white stroke; selecting one increases its radius to 11px. `App` owns `selectedSiteId` for future detail-panel work. English labels begin at zoom 11 using OpenFreeMap's existing Noto Sans Regular font.
+
+The photo import now fills 30/30 sites. If Commons omits Artist, the importer uses Public domain for that licence or the uploader's name, as requested in Phase 2. Commons requests remain confined to the maintenance script.
+
+Visual review confirmed the overall fit, four city colours, legend and enlarged selection. Nearby sites overlap at the overview scale, particularly around Kyoto, Uji and Nara. No obvious regional outliers were visible; Kasugayama's approximate forest point still requires boundary verification. Zoomed label appearance was not conclusively checked because browser automation stopped responding to zoom actions; the zoom threshold and font are defined in `mapLayers.ts`.

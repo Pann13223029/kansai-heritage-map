@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { allowedLicense, normalizeName, plainText, resolveTitle } from './fetch-photo-credits.mjs'
+import { allowedLicense, creditArtist, normalizeName, plainText, resolveTitle } from './fetch-photo-credits.mjs'
 
 test('name matching ignores case and decomposed or composed diacritics', () => {
   assert.equal(normalizeName('TŌ-JI'), normalizeName('To\u0304-ji'))
@@ -13,7 +13,7 @@ test('credits remove markup and decode common and numeric entities', () => {
 })
 
 test('licence allowlist excludes restrictive and unrelated licences', () => {
-  for (const license of ['CC BY 4.0', 'CC BY-SA 3.0', 'CC0', 'CC0 1.0', 'Public domain']) {
+  for (const license of ['CC BY 4.0', 'CC BY-SA 3.0', 'CC0', 'CC0 1.0', 'Public domain', 'Attribution']) {
     assert.equal(allowedLicense(license), true, license)
   }
   for (const license of ['', 'GFDL', 'CC BY-NC 4.0', 'CC BY-ND 4.0', 'CC BY-SA 4.0 extra']) {
@@ -42,4 +42,11 @@ test('a category with no JPEG is reported instead of choosing a different format
   await assert.rejects(resolveTitle({ category: 'Empty' }, async () => ({
     query: { categorymembers: [{ title: 'File:Only.png' }] },
   })), /no JPEG/)
+})
+
+
+test('missing artists use the requested public-domain or uploader fallback', () => {
+  assert.equal(creditArtist({ user: 'Uploader' }, 'Public domain'), 'Public domain')
+  assert.equal(creditArtist({ user: 'Uploader' }, 'CC BY 4.0'), 'Uploader')
+  assert.equal(creditArtist({ user: 'Uploader', extmetadata: { Artist: { value: '<b>Artist</b>' } } }, 'CC BY 4.0'), 'Artist')
 })

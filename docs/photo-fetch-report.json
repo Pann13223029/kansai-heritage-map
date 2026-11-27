@@ -1,25 +1,9 @@
 {
-  "photosFilled": 27,
-  "licenceRejects": [
-    {
-      "name": "Daisen Kofun",
-      "title": "File:NintokuTomb Aerial photograph 2007.jpg",
-      "license": "Attribution"
-    },
-    {
-      "name": "Konda Gobyōyama Kofun",
-      "title": "File:Kondagobyoyama Kofun air.jpg",
-      "license": "Attribution"
-    }
-  ],
+  "photosFilled": 30,
+  "licenceRejects": [],
   "unmatchedPicks": [],
   "unmatchedFeatures": [],
-  "errors": [
-    {
-      "name": "Daigo-ji",
-      "message": "Incomplete metadata for File:DaigojiPagoda3242.jpg: Artist"
-    }
-  ],
+  "errors": [],
   "files": [
     {
       "name": "Kamigamo Shrine",
@@ -49,6 +33,12 @@
       "name": "Enryaku-ji",
       "title": "File:Enryakuji Konponchudo04n4272.jpg",
       "license": "CC BY 2.5",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Daigo-ji",
+      "title": "File:DaigojiPagoda3242.jpg",
+      "license": "Public domain",
       "thumbnailWidth": 800
     },
     {
@@ -178,9 +168,21 @@
       "thumbnailWidth": 800
     },
     {
+      "name": "Daisen Kofun",
+      "title": "File:NintokuTomb Aerial photograph 2007.jpg",
+      "license": "Attribution",
+      "thumbnailWidth": 800
+    },
+    {
       "name": "Kamiishizu Misanzai Kofun",
       "title": "File:Kamiishizu Misanzai Kofun haisho.JPG",
       "license": "CC0",
+      "thumbnailWidth": 800
+    },
+    {
+      "name": "Konda Gobyōyama Kofun",
+      "title": "File:Kondagobyoyama Kofun air.jpg",
+      "license": "Attribution",
       "thumbnailWidth": 800
     }
   ]

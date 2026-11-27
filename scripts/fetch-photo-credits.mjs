@@ -18,7 +18,13 @@ export function plainText(html = '') {
 }
 
 export function allowedLicense(license) {
-  return /^(?:CC BY(?:-SA)?(?: \d\.\d)?|CC0(?: 1\.0)?|Public domain)$/i.test(license.trim())
+  return /^(?:CC BY(?:-SA)?(?: \d\.\d)?|CC0(?: 1\.0)?|Public domain|Attribution)$/i.test(license.trim())
+}
+
+// Uploader fallback is explicitly permitted by the Phase 2 data policy.
+export function creditArtist(info, license) {
+  return plainText(info.extmetadata?.Artist?.value)
+    || (license.toLowerCase() === 'public domain' ? 'Public domain' : plainText(info.user))
 }
 
 let lastRequest = 0
@@ -82,7 +88,7 @@ export async function main() {
     properties.image_url = properties.image_credit = properties.image_source_page = null
     try {
       const title = await resolveTitle(pick)
-      const result = await query({ titles: title, redirects: '1', prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '800' })
+      const result = await query({ titles: title, redirects: '1', prop: 'imageinfo', iiprop: 'url|extmetadata|user', iiurlwidth: '800' })
       const page = result.query.pages[0]
       const info = page.imageinfo?.[0]
       if (!info) throw new Error(`No image metadata for ${title}`)
@@ -91,7 +97,7 @@ export async function main() {
         report.licenceRejects.push({ name, title: page.title, license: license || '(missing)' })
         continue
       }
-      const artist = plainText(info.extmetadata?.Artist?.value)
+      const artist = creditArtist(info, license)
       if (!artist || !info.thumburl || !info.descriptionurl) throw new Error(`Incomplete metadata for ${title}: ${[!artist && 'Artist', !info.thumburl && 'thumburl', !info.descriptionurl && 'descriptionurl'].filter(Boolean).join(', ')}`)
       properties.image_url = info.thumburl
       properties.image_credit = `${artist} · ${license}`
