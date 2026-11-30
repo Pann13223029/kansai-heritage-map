@@ -4,34 +4,40 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { sites } from '../data/sites'
 import type { SiteFeature } from '../types/site'
-import { circleLayer, siteLabels, siteRadius, siteStrokeColor, siteStrokeWidth, SITES_CIRCLES, SITES_SOURCE, siteLabelsFilter } from '../lib/mapLayers'
+import { tourLine, stopPoints, walkingLine } from '../lib/mapData'
+import { fitWalkingRoute } from '../lib/mapCamera'
+import { circleLayer, siteLabels, siteRadius, siteStrokeColor, siteStrokeWidth, SITES_CIRCLES, SITES_SOURCE, siteLabelsFilter, TRANSIT_CIRCLES, TRANSIT_SOURCE, WALKING_ROUTE_SOURCE, transitCircleLayer, walkingRouteLayer } from '../lib/mapLayers'
+import type { TransitStop } from '../types/transit'
 import styles from './MapView.module.css'
 
 setWorkerUrl(workerUrl)
-
-function tourLine(stops: SiteFeature[]): GeoJSON.FeatureCollection<GeoJSON.LineString> {
-  return { type: 'FeatureCollection', features: stops.length < 2 ? [] : [{
-    type: 'Feature', properties: {}, geometry: { type: 'LineString',
-      coordinates: stops.map((stop) => stop.geometry.coordinates),
-    },
-  }] }
-}
 
 interface MapViewProps {
   selectedSiteId: string | null
   visibleIds: string[]
   nearbyIds: string[]
   tourStops: SiteFeature[]
+  transitStops: TransitStop[]
+  walkingRoute: [number, number][] | null
+  selectedStopId: string | null
+  onSelectTransitStop: (id: string) => void
   onSelectSite: (id: string) => void
 }
 
-export default function MapView({ selectedSiteId, visibleIds, nearbyIds, tourStops, onSelectSite }: MapViewProps) {
+export default function MapView({ selectedSiteId, visibleIds, nearbyIds, tourStops,
+  transitStops, walkingRoute, selectedStopId, onSelectTransitStop, onSelectSite }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<Map | null>(null)
   const selectedRef = useRef(selectedSiteId)
   const visibleRef = useRef(visibleIds)
   const nearbyRef = useRef(nearbyIds)
   const tourRef = useRef(tourStops)
+  const transitRef = useRef(transitStops)
+  const routeRef = useRef(walkingRoute)
+  const stopClickRef = useRef(onSelectTransitStop)
+  const selectedStopRef = useRef(selectedStopId)
+
+  useEffect(() => { stopClickRef.current = onSelectTransitStop }, [onSelectTransitStop])
 
   useEffect(() => {
     selectedRef.current = selectedSiteId
@@ -68,6 +74,27 @@ export default function MapView({ selectedSiteId, visibleIds, nearbyIds, tourSto
   }, [nearbyIds])
 
   useEffect(() => {
+    transitRef.current = transitStops
+    const source = mapRef.current?.getSource(TRANSIT_SOURCE)
+    if (source instanceof GeoJSONSource) source.setData(stopPoints(transitStops))
+  }, [transitStops])
+
+  useEffect(() => {
+    routeRef.current = walkingRoute
+    const map = mapRef.current
+    const source = map?.getSource(WALKING_ROUTE_SOURCE)
+    if (source instanceof GeoJSONSource) source.setData(walkingLine(walkingRoute))
+    if (map && walkingRoute?.length) fitWalkingRoute(map, walkingRoute)
+  }, [walkingRoute])
+
+  useEffect(() => {
+    selectedStopRef.current = selectedStopId
+    const map = mapRef.current
+    if (map?.getLayer(TRANSIT_CIRCLES)) map.setPaintProperty(TRANSIT_CIRCLES, 'circle-radius',
+      ['case', ['==', ['get', 'id'], selectedStopId ?? ''], 10, 6])
+  }, [selectedStopId])
+
+  useEffect(() => {
     if (!containerRef.current) return
 
     const map = new Map({
@@ -87,6 +114,10 @@ export default function MapView({ selectedSiteId, visibleIds, nearbyIds, tourSto
       map.addLayer({ id: 'tour-line', type: 'line', source: 'tour-line', paint: {
         'line-color': '#333333', 'line-width': 2, 'line-dasharray': [2, 3], 'line-opacity': 0.7,
       } }, SITES_CIRCLES)
+      map.addSource(WALKING_ROUTE_SOURCE, { type: 'geojson', data: walkingLine(routeRef.current) })
+      map.addLayer(walkingRouteLayer, SITES_CIRCLES)
+      map.addSource(TRANSIT_SOURCE, { type: 'geojson', data: stopPoints(transitRef.current) })
+      map.addLayer(transitCircleLayer(selectedStopRef.current))
 
       const bounds = new LngLatBounds()
       for (const site of sites.features) {
@@ -99,8 +130,15 @@ export default function MapView({ selectedSiteId, visibleIds, nearbyIds, tourSto
     map.on('mouseenter', SITES_CIRCLES, () => { map.getCanvas().style.cursor = 'pointer' })
     map.on('mouseleave', SITES_CIRCLES, () => { map.getCanvas().style.cursor = '' })
     map.on('click', SITES_CIRCLES, (event) => {
+      if (map.queryRenderedFeatures(event.point, { layers: [TRANSIT_CIRCLES] }).length) return
       const id: unknown = event.features?.[0]?.properties.id
       if (typeof id === 'string') onSelectSite(id)
+    })
+    map.on('mouseenter', TRANSIT_CIRCLES, () => { map.getCanvas().style.cursor = 'pointer' })
+    map.on('mouseleave', TRANSIT_CIRCLES, () => { map.getCanvas().style.cursor = '' })
+    map.on('click', TRANSIT_CIRCLES, (event) => {
+      const id: unknown = event.features?.[0]?.properties.id
+      if (typeof id === 'string') stopClickRef.current(id)
     })
 
     return () => {

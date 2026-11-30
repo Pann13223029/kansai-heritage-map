@@ -11,10 +11,12 @@ flowchart LR
   D --> M[MapView.tsx: MapLibre]
   C[cityColors.ts] --> L[mapLayers.ts]
   G --> N[nearbySites.ts: Haversine and sorting]
+  TS[transit-snapshot.json] --> TR[transit.ts: radius and ranking]
+  TR --> A
   C --> LG[Legend]
   L --> M
   N --> A
-  A -->|selected ID, visible IDs, nearby IDs, tour stops| M
+  A -->|selected ID, visible IDs, nearby IDs, transit stops and route, tour stops| M
   A --> S[SiteSearch]
   A --> T[TourControls]
   A --> P[SiteDetail]
@@ -82,6 +84,19 @@ flowchart TD
 
 The calculation uses the 30 checked-in points and does not request a routing service. It crosses city and UNESCO listing boundaries. MapLibre keeps each city's circle fill; a dark outline marks nearby sites and the larger circle marks the origin. For Kasugayama Primeval Forest, the point is unverified, so any distance involving it is flagged. Radius controls and result buttons work by keyboard.
 
+The Transit view uses the same 2, 5 and 10 km choices, applied to saved pedestrian-route lengths. It lazily loads the checked-in snapshot. Only sites with desk-reviewed public access points have walking results; the initial snapshot covers Nijō Castle, Nishi Hongan-ji and Tōdai-ji. The list groups boarding platforms into stops, ranks rail and bus separately, and shows up to 10 of each. Selecting a stop draws its saved route and enlarges its pin. The browser makes no OSM or Valhalla API requests.
+
+```mermaid
+flowchart LR
+  O[Reviewed OSM site entrance] --> M[Valhalla pedestrian matrix]
+  S[Reviewed OSM stop nodes] --> M
+  M --> G[Nearest platform per stop group]
+  G --> R[Valhalla route for selected groups]
+  R --> J[Checked-in transit snapshot]
+  J -->|lazy load| A[Transit panel and MapLibre layers]
+  A -->|choose stop| L[Saved walking route line]
+```
+
 ## Tour mode
 
 ```mermaid
@@ -106,6 +121,9 @@ flowchart TD
   W --> G[sites.geojson with URL and credit]
   G -->|check:data| V[Validator]
   G -->|test:nearby| T[Distance and warning tests]
+  Q[transit-reviewed.json] -->|transit:fetch, Node only| O[OSM node API and Valhalla]
+  O --> X[transit-snapshot.json]
+  X -->|check:transit| B
   V --> R[data-review.md]
   G --> B[Vite production build]
   B --> D[dist/]

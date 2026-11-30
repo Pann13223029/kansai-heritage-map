@@ -1,0 +1,35 @@
+{
+  "origins": [
+    { "site_id": "nijo-castle", "osm_node_id": 3817091969 },
+    { "site_id": "nishi-hongan-ji", "osm_node_id": 3761279103 },
+    { "site_id": "todai-ji", "osm_node_id": 737367061 }
+  ],
+  "stops": [
+    { "id": "nijojo-mae-rail", "name": "Nijojo-mae Station", "mode": "rail", "group_id": "nijojo-mae-rail", "osm_node_id": 796933170, "station_osm_node_id": 7783352310 },
+    { "id": "nijojo-mae-rail", "name": "Nijojo-mae Station", "mode": "rail", "group_id": "nijojo-mae-rail", "osm_node_id": 796933147, "station_osm_node_id": 7783352310 },
+    { "id": "kyoto-station-rail", "name": "Kyoto Station", "mode": "rail", "group_id": "kyoto-station-rail", "osm_node_id": 4334052855, "station_osm_node_id": 267316272 },
+    { "id": "kyoto-station-bus", "name": "Kyoto Station", "mode": "bus", "group_id": "kyoto-station-bus", "osm_node_id": 2794182104 },
+    { "id": "nijojo-mae-bus", "name": "Nijojo-mae (Nijo-jo Castle)", "mode": "bus", "group_id": "nijojo-mae-bus", "osm_node_id": 3814967298 },
+    { "id": "nijojo-mae-bus", "name": "Nijojo-mae (Nijo-jo Castle)", "mode": "bus", "group_id": "nijojo-mae-bus", "osm_node_id": 3835172719 },
+    { "id": "shinsenen-mae", "name": "Shinsenen-mae", "mode": "bus", "group_id": "shinsenen-mae", "osm_node_id": 2686810073 },
+    { "id": "shinsenen-mae", "name": "Shinsenen-mae", "mode": "bus", "group_id": "shinsenen-mae", "osm_node_id": 8950339304 },
+    { "id": "horikawa-marutamachi", "name": "Horikawa Marutamachi", "mode": "bus", "group_id": "horikawa-marutamachi", "osm_node_id": 3830783508 },
+    { "id": "horikawa-marutamachi", "name": "Horikawa Marutamachi", "mode": "bus", "group_id": "horikawa-marutamachi", "osm_node_id": 4902662922 },
+    { "id": "horikawa-marutamachi", "name": "Horikawa Marutamachi", "mode": "bus", "group_id": "horikawa-marutamachi", "osm_node_id": 5572623422 },
+    { "id": "horikawa-oike", "name": "Horikawa Oike", "mode": "bus", "group_id": "horikawa-oike", "osm_node_id": 6349234980 },
+    { "id": "horikawa-oike", "name": "Horikawa Oike", "mode": "bus", "group_id": "horikawa-oike", "osm_node_id": 6349234981 },
+    { "id": "marutamachi-chiekoin", "name": "Marutamachi Chiekoin", "mode": "bus", "group_id": "marutamachi-chiekoin", "osm_node_id": 5575398522 },
+    { "id": "bunkacho-mae", "name": "Bunkacho-mae / Fucho-mae", "mode": "bus", "group_id": "bunkacho-mae", "osm_node_id": 8937535826 },
+    { "id": "kintetsu-nara-rail", "name": "Kintetsu Nara Station", "mode": "rail", "group_id": "kintetsu-nara-rail", "osm_node_id": 3684904819, "station_osm_node_id": 4452353501 },
+    { "id": "imakoji", "name": "Imakoji", "mode": "bus", "group_id": "imakoji", "osm_node_id": 2155618316 },
+    { "id": "imakoji", "name": "Imakoji", "mode": "bus", "group_id": "imakoji", "osm_node_id": 2637772016 },
+    { "id": "tegai-cho", "name": "Tegai-cho", "mode": "bus", "group_id": "tegai-cho", "osm_node_id": 2155618319 },
+    { "id": "oshiage-cho", "name": "Oshiage-cho", "mode": "bus", "group_id": "oshiage-cho", "osm_node_id": 2637772021 },
+    { "id": "oshiage-cho", "name": "Oshiage-cho", "mode": "bus", "group_id": "oshiage-cho", "osm_node_id": 2637772022 },
+    { "id": "kencho-higashi", "name": "Kencho Higashi", "mode": "bus", "group_id": "kencho-higashi", "osm_node_id": 2618209183 },
+    { "id": "kencho-higashi", "name": "Kencho Higashi", "mode": "bus", "group_id": "kencho-higashi", "osm_node_id": 5641427199 },
+    { "id": "kencho-mae", "name": "Kencho-mae", "mode": "bus", "group_id": "kencho-mae", "osm_node_id": 2508035262 },
+    { "id": "kencho-mae", "name": "Kencho-mae", "mode": "bus", "group_id": "kencho-mae", "osm_node_id": 2508035265 },
+    { "id": "kintetsu-nara-bus", "name": "Kintetsu Nara Station", "mode": "bus", "group_id": "kintetsu-nara-bus", "osm_node_id": 2645017319 }
+  ]
+}

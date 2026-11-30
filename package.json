@@ -9,7 +9,9 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "check:data": "node scripts/validate-sites.mjs",
-    "test:nearby": "node --experimental-strip-types --test scripts/nearby-sites.test.mjs",
+    "test:nearby": "node --experimental-strip-types --test scripts/nearby-sites.test.mjs scripts/transit-utils.test.mjs",
+    "transit:fetch": "node scripts/build-transit-snapshot.mjs",
+    "check:transit": "node scripts/build-transit-snapshot.mjs --check",
     "photos:fetch": "node scripts/fetch-photo-credits.mjs"
   },
   "dependencies": {

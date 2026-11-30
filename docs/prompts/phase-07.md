@@ -38,6 +38,30 @@ Test distance calculation, radius boundaries, sorting, and the unverified-point 
 The feature is English-only for now. “Nearby” includes sites across city and UNESCO listing boundaries.
 ```
 
+---
+
+Walking-distance transit follow-up:
+
+```text
+PLEASE IMPLEMENT THIS PLAN:
+# Walking-distance transit near heritage sites
+
+## Summary
+Extend Explore nearby with a **Transit** tab. The existing 2, 5, and 10 km control will filter heritage sites by straight-line distance and transit stops by estimated walking-route distance. The app remains English-only and uses checked-in data, with no runtime routing calls or new dependencies.
+
+## Implementation
+- Add an OSM-derived snapshot of named rail stations and bus stops. Group platforms by station or stop; show up to the **10 nearest rail and 10 nearest bus results**. Record the snapshot date and OpenStreetMap attribution.
+- Desk-review a public access point for each heritage site and a boarding or entrance point for each transit result. If an access point cannot be supported, show walking results as unavailable for that site rather than route from its existing reference coordinate.
+- Add a plain Node maintenance script that fetches OSM stop data and uses the [Valhalla pedestrian matrix and route APIs](https://github.com/valhalla/valhalla/blob/master/docs/docs/api/openapi.yaml) to generate walking distances and route lines. Throttle requests, cache progress, validate output, and leave the previous snapshot intact on failure. The published app reads only the checked-in snapshot.
+- Add **Heritage** and **Transit** tabs to the nearby panel. Show transit pins and a ranked list in the Transit tab; selecting a stop draws its saved walking route. Keep the selected heritage site visible. Label distances as *walking-route estimates* and state that stops and paths may change.
+
+## Verification and release
+Test radius boundaries, ranking, grouping, unavailable access points, and route selection. Check desktop, mobile, keyboard use, and interactions with filters and tour mode. Run data validation, tests, build, and lint; update the README, architecture diagram, data notes, and prompt log. Commit, push, and verify GitHub Pages.
+
+## Assumptions
+“Verified” means desk-reviewed against mapped public access, not field-surveyed. Coverage may be partial. Snapshot refreshes are manual. Rail and bus locations come from [OpenStreetMap](https://wiki.openstreetmap.org/wiki/Key:public_transport); no timetable or service-availability claim is made.
+```
+
 # Codex report
 
 **Done**
@@ -85,6 +109,23 @@ App state, MapLibre layers, nearby panel and calculation, tests, responsive sear
 
 **Decisions I made**
 Used checked-in coordinates only, city-coloured circles with dark nearby outlines, and no route or emissions claims. Nearby mode starts at 5 km and resets filters and the tour.
+
+**Questions for you**
+None.
+
+Walking-distance transit follow-up report:
+
+**Done**
+Added a Transit view with saved walking-route estimates and map lines. The initial reviewed snapshot covers Nijō Castle, Nishi Hongan-ji and Tōdai-ji (25 grouped stop results); other sites show walking distances as unavailable.
+
+**Files changed**
+Transit types, data, generator, map layers, nearby panel, tests, README, architecture, data notes, roadmap, AGENTS.md, workflow, and prompt log.
+
+**Commands run**
+`npm run transit:fetch`, `npm run check:data`, `npm run check:transit`, `npm run test:nearby`, `npm run build`, and `npm run lint` passed. Browser checks and GitHub Pages deployment passed.
+
+**Decisions I made**
+Used manually reviewed OSM nodes and Valhalla pedestrian routes in an offline maintenance script. The browser makes no routing calls; results are explicitly partial and estimated.
 
 **Questions for you**
 None.

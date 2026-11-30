@@ -1,8 +1,24 @@
-import type { CircleLayerSpecification, ExpressionSpecification, FilterSpecification, SymbolLayerSpecification } from 'maplibre-gl'
+import type { CircleLayerSpecification, ExpressionSpecification, FilterSpecification, LineLayerSpecification, SymbolLayerSpecification } from 'maplibre-gl'
 import { cityColors } from './cityColors'
 
 export const SITES_SOURCE = 'heritage-sites'
 export const SITES_CIRCLES = 'heritage-site-circles'
+export const TRANSIT_SOURCE = 'transit-stops'
+export const TRANSIT_CIRCLES = 'transit-stop-circles'
+export const WALKING_ROUTE_SOURCE = 'walking-route'
+
+export function transitCircleLayer(selectedStopId: string | null): CircleLayerSpecification {
+  return { id: TRANSIT_CIRCLES, type: 'circle', source: TRANSIT_SOURCE, paint: {
+    'circle-radius': ['case', ['==', ['get', 'id'], selectedStopId ?? ''], 10, 6],
+    'circle-color': ['match', ['get', 'mode'], 'rail', '#3b4cc0', 'bus', '#7c3aed', '#666666'],
+    'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2,
+  } }
+}
+
+export const walkingRouteLayer: LineLayerSpecification = {
+  id: 'walking-route-line', type: 'line', source: WALKING_ROUTE_SOURCE,
+  paint: { 'line-color': '#234d8f', 'line-width': 4, 'line-opacity': 0.85 },
+}
 
 export function siteLabelsFilter(ids: string[]): FilterSpecification {
   return ['in', ['get', 'id'], ['literal', ids]]

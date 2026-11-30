@@ -45,3 +45,15 @@ UNESCO's listing narratives support the heritage context. The following referenc
 - Use [the generated review table](data-review.md) to spot-check all points. In particular, large temple grounds, the forest and tombs should not be treated as walkable destinations at their reference coordinates.
 
 No Kii Mountain Range sites, Himeji or other Kansai listings are included.
+
+## Walking-distance transit snapshot
+
+The snapshot was generated on 2026-11-30 from reviewed [OpenStreetMap](https://www.openstreetmap.org/copyright) node IDs and the [Valhalla pedestrian routing API](https://github.com/valhalla/valhalla/blob/master/docs/docs/api/openapi.yaml). It is a partial, manually curated set of named stops, not a complete stop inventory or a live service feed. No timetable or service availability is checked. These are routing estimates and may differ from accessible paths, temporary closures or real walking distance.
+
+| Heritage origin | Reviewed public access point | Included stop groups |
+| --- | --- | ---: |
+| Nijō Castle | [OSM main entrance node 3817091969](https://www.openstreetmap.org/node/3817091969) | 9 |
+| Nishi Hongan-ji | [OSM public main gate node 3761279103](https://www.openstreetmap.org/node/3761279103) | 9 |
+| Tōdai-ji | [OSM main entrance node 737367061](https://www.openstreetmap.org/node/737367061) | 7 |
+
+These access points were desk-reviewed from OSM entrance tags and nearby mapped paths, not surveyed on site. Rail results use mapped station entrances; bus results use mapped boarding points. The curated IDs and platform groupings are in [transit-reviewed.json](transit-reviewed.json). The generator fetches each OSM node, uses Valhalla's pedestrian matrix to choose the nearest platform per group, and saves route geometry from the pedestrian route API. Results are capped at 10 rail and 10 bus groups per origin. If a site has no reviewed public access point, the app does not infer walking distances from its UNESCO reference coordinate. Refresh the snapshot manually when access, stop locations or paths change.

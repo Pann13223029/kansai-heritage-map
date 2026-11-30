@@ -18,6 +18,10 @@
 .back { padding: 0; border: 0; background: transparent; color: #075a77; cursor: pointer; font: 600 14px system-ui, sans-serif; }
 .panel h1 { margin: 18px 0 4px; font-size: 25px; line-height: 1.2; }
 .origin { margin: 0 0 22px; color: #555; }
+.tabs { display: flex; gap: 8px; margin: 0 0 18px; border-bottom: 1px solid #ccc; }
+.tabs button { padding: 8px 10px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #075a77; font: 600 15px system-ui, sans-serif; cursor: pointer; }
+.tabs button[aria-pressed="true"] { border-bottom-color: #173d36; color: #173d36; }
+.panel h2 { margin: 20px 0 6px; font-size: 17px; }
 .radii { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0; padding: 0; border: 0; }
 .radii legend { margin-bottom: 8px; font-weight: 700; }
 .radii label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
@@ -33,6 +37,8 @@
 .distance { color: #444; font-size: 13px; }
 .warning { color: #8a3900; font-size: 12px; }
 .reflection { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid #ddd; color: #555; font-size: 13px; }
+.routeNote { color: #234d8f; font-weight: 600; }
+.source { color: #555; font-size: 12px; }
 @media (max-width: 640px) {
   .panel { top: auto; right: 0; bottom: 0; width: 100%; max-height: 50vh; border-radius: 12px 12px 0 0; }
 }

@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       - name: Validate site data
         run: npm run check:data
+      - name: Validate transit snapshot
+        run: npm run check:transit
       - name: Test nearby distances
         run: npm run test:nearby
       - name: Build
