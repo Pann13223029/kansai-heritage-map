@@ -62,6 +62,14 @@ Test radius boundaries, ranking, grouping, unavailable access points, and route 
 “Verified” means desk-reviewed against mapped public access, not field-surveyed. Coverage may be partial. Snapshot refreshes are manual. Rail and bus locations come from [OpenStreetMap](https://wiki.openstreetmap.org/wiki/Key:public_transport); no timetable or service-availability claim is made.
 ```
 
+---
+
+Coverage follow-up:
+
+```text
+continue
+```
+
 # Codex report
 
 **Done**
@@ -126,6 +134,23 @@ Transit types, data, generator, map layers, nearby panel, tests, README, archite
 
 **Decisions I made**
 Used manually reviewed OSM nodes and Valhalla pedestrian routes in an offline maintenance script. The browser makes no routing calls; results are explicitly partial and estimated.
+
+**Questions for you**
+None.
+
+Coverage follow-up report:
+
+**Done**
+Expanded reviewed walking-distance transit to Tō-ji, using its mapped pedestrian West Gate and nearby named bus stops. The snapshot now has 43 grouped results across four heritage origins.
+
+**Files changed**
+Reviewed OSM node list, transit snapshot, distance tests, README, architecture guide, roadmap, data notes, and this prompt log.
+
+**Commands run**
+`npm run transit:fetch -- --resume`, `npm run check:data`, `npm run check:transit`, `npm run test:nearby`, `npm run lint`, and `npm run build` passed. GitHub Pages deployment passed.
+
+**Decisions I made**
+Kept sites without a defensible public access point unavailable. New Tō-ji stop groups are based on named mapped boarding points; distances remain saved pedestrian-route estimates.
 
 **Questions for you**
 None.

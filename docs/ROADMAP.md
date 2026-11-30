@@ -10,4 +10,4 @@
 - [x] Phase 7: Polish, accessibility, GitHub Pages deploy
 
 Phase 7 follow-up: nearby heritage explorer with straight-line distances (English only).
-Phase 7 follow-up: reviewed walking-distance transit view (initial coverage: Nijō Castle, Nishi Hongan-ji and Tōdai-ji).
+Phase 7 follow-up: reviewed walking-distance transit view (current coverage: Nijō Castle, Nishi Hongan-ji, Tō-ji and Tōdai-ji).
