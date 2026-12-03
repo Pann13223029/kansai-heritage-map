@@ -84,7 +84,7 @@ flowchart TD
 
 The calculation uses the 30 checked-in points and does not request a routing service. It crosses city and UNESCO listing boundaries. MapLibre keeps each city's circle fill; a dark outline marks nearby sites and the larger circle marks the origin. For Kasugayama Primeval Forest, the point is unverified, so any distance involving it is flagged. Radius controls and result buttons work by keyboard.
 
-The Transit view uses the same 2, 5 and 10 km choices, applied to saved pedestrian-route lengths. It lazily loads the checked-in snapshot. Only sites with desk-reviewed public access points have walking results; the reviewed snapshot covers Nijō Castle, Nishi Hongan-ji, Tō-ji and Tōdai-ji. The list groups boarding platforms into stops, ranks rail and bus separately, and shows up to 10 of each. Selecting a stop draws its saved route and enlarges its pin. The browser makes no OSM or Valhalla API requests.
+The Transit view uses the same 2, 5 and 10 km choices, applied to saved pedestrian-route lengths. It lazily loads the checked-in snapshot. Only sites with desk-reviewed public access points have walking results; the reviewed snapshot covers Nijō Castle, Nishi Hongan-ji, Ninna-ji, Tō-ji and Tōdai-ji. The list groups boarding platforms into stops, ranks rail and bus separately, and shows up to 10 of each. Selecting a stop draws its saved route and enlarges its pin. The browser makes no OSM or Valhalla API requests.
 
 ```mermaid
 flowchart LR

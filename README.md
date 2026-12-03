@@ -8,7 +8,7 @@ The map shows city-coloured sites, a searchable site list, a detail panel, a nea
 
 Select a site and choose **Explore nearby** to see other sites within 2, 5 or 10 km. Results include all cities and UNESCO listings, sorted by distance. Distances are **straight-line estimates** between checked-in points, not routes or travel times. The forest's point is unverified, so results involving it carry a warning. Grouping nearby visits may reduce travel, but the map does not calculate environmental impact.
 
-The **Transit** view uses the same distance choices but measures saved pedestrian routes from a reviewed site entrance to a bus stop or rail entrance. Select a stop to see its saved route on the map. The snapshot currently covers **Nijō Castle, Nishi Hongan-ji, Tō-ji and Tōdai-ji** with 43 reviewed stop results; other sites clearly show that walking distances are unavailable. This is a reviewed subset, not a complete inventory or a live timetable. Stops and paths may change.
+The **Transit** view uses the same distance choices but measures saved pedestrian routes from a reviewed site entrance to a bus stop or rail entrance. Select a stop to see its saved route on the map. The snapshot currently covers **Nijō Castle, Nishi Hongan-ji, Ninna-ji, Tō-ji and Tōdai-ji** with 71 reviewed stop results; other sites clearly show that walking distances are unavailable. This is a reviewed subset, not a complete inventory or a live timetable. Stops and paths may change.
 
 ## Run locally
 

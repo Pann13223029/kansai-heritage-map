@@ -21,6 +21,8 @@ interface NearbyExplorerProps {
   onBack: () => void
 }
 
+const walkingDistance = (km: number) => km < 0.05 ? '<0.1 km' : `${km.toFixed(1)} km`
+
 export default function NearbyExplorer({ origin, radiusKm, results, tab, onTabChange, transitResults,
   transitAvailable, transitLoaded, snapshotDate, selectedStopId, onSelectTransitStop,
   onRadiusChange, onSelectSite, onBack }: NearbyExplorerProps) {
@@ -79,10 +81,10 @@ export default function NearbyExplorer({ origin, radiusKm, results, tab, onTabCh
               <ol className={styles.results}>
                 {transitResults.filter((result) => result.stop.mode === mode).map(({ stop, link }) => <li key={stop.id}>
                   <button type="button" aria-pressed={selectedStopId === stop.id}
-                    aria-label={`${stop.name}, ${mode === 'rail' ? 'rail station' : 'bus stop'}, ${link.distance_km.toFixed(1)} km walking-route estimate`}
+                    aria-label={`${stop.name}, ${mode === 'rail' ? 'rail station' : 'bus stop'}, ${walkingDistance(link.distance_km)} walking-route estimate`}
                     onClick={() => onSelectTransitStop(stop.id)}>
                     <span className={styles.name}>{stop.name}</span>
-                    <span className={styles.distance}>{link.distance_km.toFixed(1)} km walking-route estimate</span>
+                    <span className={styles.distance}>{walkingDistance(link.distance_km)} walking-route estimate</span>
                   </button>
                 </li>)}
               </ol>

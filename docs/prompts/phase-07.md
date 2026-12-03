@@ -70,6 +70,14 @@ Coverage follow-up:
 continue
 ```
 
+---
+
+Further coverage follow-up:
+
+```text
+proceed
+```
+
 # Codex report
 
 **Done**
@@ -151,6 +159,23 @@ Reviewed OSM node list, transit snapshot, distance tests, README, architecture g
 
 **Decisions I made**
 Kept sites without a defensible public access point unavailable. New Tō-ji stop groups are based on named mapped boarding points; distances remain saved pedestrian-route estimates.
+
+**Questions for you**
+None.
+
+Further coverage follow-up report:
+
+**Done**
+Expanded reviewed walking-distance transit to Ninna-ji, using a mapped footway gate beside Niō Gate and local bus and train station entrances. The refreshed snapshot has 71 results across five heritage origins.
+
+**Files changed**
+Reviewed OSM nodes, transit generator and snapshot, tests, nearby distance label, README, architecture, roadmap, data notes, and this prompt log.
+
+**Commands run**
+`npm run transit:fetch`, `npm run check:data`, `npm run check:transit`, `npm run test:nearby`, `npm run lint`, and `npm run build` passed. Browser checks and GitHub Pages deployment passed.
+
+**Decisions I made**
+Used mapped public access and boarding points; unsupported sites still show walking distances as unavailable. Distances remain pedestrian-route estimates.
 
 **Questions for you**
 None.

@@ -37,10 +37,12 @@ test('radius includes a boundary and sorts each mode by walking distance', () =>
 test('route selection returns only the currently visible stop route', () => {
   const results = transitResults(snapshot, 'nijo-castle', 2)
   assert.equal(results.length, 7)
-  assert.equal(transitResults(snapshot, 'nijo-castle', 5).length, 12)
-  assert.equal(transitResults(snapshot, 'nijo-castle', 10).length, 12)
+  assert.equal(transitResults(snapshot, 'nijo-castle', 5).length, 15)
+  assert.equal(transitResults(snapshot, 'nijo-castle', 10).length, 16)
   assert.equal(transitResults(snapshot, 'nishi-hongan-ji', 2).length, 10)
   assert.equal(transitResults(snapshot, 'nishi-hongan-ji', 5).length, 12)
+  assert.equal(transitResults(snapshot, 'ninna-ji', 2).length, 12)
+  assert.equal(transitResults(snapshot, 'ninna-ji', 5).length, 15)
   assert.equal(transitResults(snapshot, 'to-ji', 2).length, 10)
   assert.equal(transitResults(snapshot, 'to-ji', 5).length, 12)
   assert.ok(selectedRoute(results, results[0].stop.id)?.route.length > 1)
@@ -50,7 +52,7 @@ test('route selection returns only the currently visible stop route', () => {
 
 test('checked-in snapshot has reviewed access and valid route geometry', () => {
   assert.doesNotThrow(() => validateSnapshot(snapshot, siteIds))
-  assert.equal(Object.keys(snapshot.origins).length, 4)
+  assert.equal(Object.keys(snapshot.origins).length, 5)
   assert.deepEqual(decodePolyline6('??'), [[0, 0]])
   const bad = structuredClone(snapshot)
   bad.origins['nijo-castle'].links[0].route = []

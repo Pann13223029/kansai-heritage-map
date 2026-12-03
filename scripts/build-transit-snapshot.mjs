@@ -61,7 +61,8 @@ for (const stop of reviewed.stops) {
   if (stop.mode === 'bus' && node.tags?.highway !== 'bus_stop') throw new Error(`Not a mapped bus stop: ${stop.osm_node_id}`)
   if (stop.mode === 'rail') {
     const station = nodes.get(stop.station_osm_node_id)
-    if (node.tags?.railway !== 'subway_entrance' || station?.tags?.railway !== 'station'
+    if (!['subway_entrance', 'train_station_entrance'].includes(node.tags?.railway)
+      || station?.tags?.railway !== 'station'
       || haversineKm(coordinates(node), coordinates(station)) > 0.5) {
       throw new Error(`Unreviewed rail entrance: ${stop.osm_node_id}`)
     }

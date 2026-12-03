@@ -48,13 +48,14 @@ No Kii Mountain Range sites, Himeji or other Kansai listings are included.
 
 ## Walking-distance transit snapshot
 
-The snapshot was generated on 2026-11-30 from reviewed [OpenStreetMap](https://www.openstreetmap.org/copyright) node IDs and the [Valhalla pedestrian routing API](https://github.com/valhalla/valhalla/blob/master/docs/docs/api/openapi.yaml). It is a partial, manually curated set of named stops, not a complete stop inventory or a live service feed. No timetable or service availability is checked. These are routing estimates and may differ from accessible paths, temporary closures or real walking distance.
+The snapshot was generated on 2026-12-03 from reviewed [OpenStreetMap](https://www.openstreetmap.org/copyright) node IDs and the [Valhalla pedestrian routing API](https://github.com/valhalla/valhalla/blob/master/docs/docs/api/openapi.yaml). It is a partial, manually curated set of named stops, not a complete stop inventory or a live service feed. No timetable or service availability is checked. These are routing estimates and may differ from accessible paths, temporary closures or real walking distance.
 
 | Heritage origin | Reviewed public access point | Included stop groups |
 | --- | --- | ---: |
-| Nijō Castle | [OSM main entrance node 3817091969](https://www.openstreetmap.org/node/3817091969) | 12 |
-| Nishi Hongan-ji | [OSM public main gate node 3761279103](https://www.openstreetmap.org/node/3761279103) | 12 |
-| Tō-ji | [OSM surveyed West Gate node 3647133194](https://www.openstreetmap.org/node/3647133194) | 12 |
+| Nijō Castle | [OSM main entrance node 3817091969](https://www.openstreetmap.org/node/3817091969) | 16 |
+| Nishi Hongan-ji | [OSM public main gate node 3761279103](https://www.openstreetmap.org/node/3761279103) | 16 |
+| Ninna-ji | [OSM surveyed gate node 3781747331](https://www.openstreetmap.org/node/3781747331), on a footway beside Niō Gate | 16 |
+| Tō-ji | [OSM surveyed West Gate node 3647133194](https://www.openstreetmap.org/node/3647133194) | 16 |
 | Tōdai-ji | [OSM main entrance node 737367061](https://www.openstreetmap.org/node/737367061) | 7 |
 
-These access points were desk-reviewed from OSM entrance tags and nearby mapped paths, not surveyed on site. Rail results use mapped station entrances; bus results use mapped boarding points. The curated IDs and platform groupings are in [transit-reviewed.json](transit-reviewed.json). The generator fetches each OSM node, uses Valhalla's pedestrian matrix to choose the nearest platform per group, and saves route geometry from the pedestrian route API. Results are capped at 10 rail and 10 bus groups per origin. If a site has no reviewed public access point, the app does not infer walking distances from its UNESCO reference coordinate. Refresh the snapshot manually when access, stop locations or paths change.
+These access points were desk-reviewed from OSM entrance tags and nearby mapped paths, not surveyed on site. Rail results use mapped subway or train station entrances; bus results use mapped boarding points. The curated IDs and platform groupings are in [transit-reviewed.json](transit-reviewed.json). The generator fetches each OSM node, uses Valhalla's pedestrian matrix to choose the nearest platform per group, and saves route geometry from the pedestrian route API. Results are capped at 10 rail and 10 bus groups per origin. If a site has no reviewed public access point, the app does not infer walking distances from its UNESCO reference coordinate. Refresh the snapshot manually when access, stop locations or paths change.
